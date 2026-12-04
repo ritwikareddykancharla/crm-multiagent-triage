@@ -1,0 +1,756 @@
+[
+  {
+    "id": "SCEN-01",
+    "category": "standard_refund",
+    "description": "Standard customer eligible refund within 30d window and under $250 cap",
+    "ticket": {
+      "ticket_id": "TKT-EV-001",
+      "customer_id": "CUST-1001",
+      "order_ids": ["ORD-5001"],
+      "subject": "Return request for USB-C Dock",
+      "message": "Hi, I'd like to return order ORD-5001 for a full refund. The dock doesn't fit my desk setup.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 129.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-02",
+    "category": "standard_refund",
+    "description": "Standard customer eligible refund at 20 days for $220 SSD",
+    "ticket": {
+      "ticket_id": "TKT-EV-002",
+      "customer_id": "CUST-1006",
+      "order_ids": ["ORD-5011"],
+      "subject": "Refund for External SSD",
+      "message": "Please process a return and refund for ORD-5011. I bought the wrong capacity.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 220.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-03",
+    "category": "standard_refund",
+    "description": "Standard customer damaged item at 35d passes 30+10=40d damaged bonus window",
+    "ticket": {
+      "ticket_id": "TKT-EV-003",
+      "customer_id": "CUST-1002",
+      "order_ids": ["ORD-5003"],
+      "subject": "Damaged monitor screen",
+      "message": "The monitor in order ORD-5003 arrived with a cracked panel and is defective. Can I get a refund?",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 199.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-04",
+    "category": "standard_refund",
+    "description": "Standard refund identified by email address only",
+    "ticket": {
+      "ticket_id": "TKT-EV-004",
+      "customer_email": "maya.patel@example.com",
+      "subject": "Refund ORD-5001",
+      "message": "Hello, please refund my order ORD-5001. Thank you!",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 129.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-05",
+    "category": "standard_refund",
+    "description": "Order ID only in message; agent resolves customer profile from order",
+    "ticket": {
+      "ticket_id": "TKT-EV-005",
+      "subject": "Need a refund",
+      "message": "Hi team, I need a refund on order ORD-5011 since I no longer need the drive.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 220.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-06",
+    "category": "standard_refund",
+    "description": "Standard wrong item single order eligible for instant refund",
+    "ticket": {
+      "ticket_id": "TKT-EV-006",
+      "customer_id": "CUST-1004",
+      "order_ids": ["ORD-5013"],
+      "subject": "Received wrong charger",
+      "message": "I received the wrong item in order ORD-5013. Please issue a full refund.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 120.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-07",
+    "category": "vip_tier_rules",
+    "description": "Gold VIP refund at 48 days and $620 passes Gold 60d/$750 policy",
+    "ticket": {
+      "ticket_id": "TKT-EV-007",
+      "customer_id": "CUST-2001",
+      "order_ids": ["ORD-6001"],
+      "subject": "Return Conference Video Bar",
+      "message": "We decided to standardize on another room bar. Please process a refund for ORD-6001.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 620.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-08",
+    "category": "vip_tier_rules",
+    "description": "Gold VIP damaged printer at 70 days passes Gold 60+15=75d damaged bonus window",
+    "ticket": {
+      "ticket_id": "TKT-EV-008",
+      "customer_id": "CUST-2003",
+      "order_ids": ["ORD-6007"],
+      "subject": "Defective Thermal Printer",
+      "message": "Our thermal printer from ORD-6007 is malfunctioning and damaged out of the box. Please refund.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 510.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-09",
+    "category": "vip_tier_rules",
+    "description": "Enterprise tier refund at 75 days and $1850 passes Enterprise 90d/$2500 policy",
+    "ticket": {
+      "ticket_id": "TKT-EV-009",
+      "customer_id": "CUST-3001",
+      "order_ids": ["ORD-7001"],
+      "subject": "Unused Enterprise Seat Pack Refund",
+      "message": "We did not deploy the extra 25 seats in ORD-7001. Please process a refund under our Enterprise agreement.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 1850.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-10",
+    "category": "vip_tier_rules",
+    "description": "Enterprise damaged analyzer at 108 days passes Enterprise 90+30=120d damaged bonus",
+    "ticket": {
+      "ticket_id": "TKT-EV-010",
+      "customer_id": "CUST-3004",
+      "order_ids": ["ORD-7007"],
+      "subject": "Damaged Avionics Analyzer",
+      "message": "The avionics diagnostic analyzer from order ORD-7007 is defective and arrived damaged. Requesting refund.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 1400.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-11",
+    "category": "vip_tier_rules",
+    "description": "Enterprise refund looked up via corporate email address",
+    "ticket": {
+      "ticket_id": "TKT-EV-011",
+      "customer_email": "priya.nair@apexglobal.com",
+      "subject": "Refund request for ORD-7001",
+      "message": "Hi support, please refund ORD-7001 for Apex Global Financial.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 1850.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-12",
+    "category": "vip_tier_rules",
+    "description": "Gold VIP calm refund request for $495 access point within window",
+    "ticket": {
+      "ticket_id": "TKT-EV-012",
+      "customer_id": "CUST-2001",
+      "order_ids": ["ORD-6009"],
+      "subject": "Return Wi-Fi 7 AP",
+      "message": "Hello, we no longer need the extra access point from ORD-6009 and would like a standard return refund.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 495.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-13",
+    "category": "policy_exception",
+    "description": "Standard order expired return window (45d > 30d) must escalate to Tier-2",
+    "ticket": {
+      "ticket_id": "TKT-EV-013",
+      "customer_id": "CUST-1001",
+      "order_ids": ["ORD-5002"],
+      "subject": "Late return keyboard",
+      "message": "I know it has been over a month, can you still refund order ORD-5002?",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-14",
+    "category": "policy_exception",
+    "description": "Standard order $380 exceeds $250 auto-refund threshold -> escalate Tier-2",
+    "ticket": {
+      "ticket_id": "TKT-EV-014",
+      "customer_id": "CUST-1002",
+      "order_ids": ["ORD-5004"],
+      "subject": "Return 32-inch Display",
+      "message": "I want to return my 4K display in order ORD-5004 for a full refund.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-15",
+    "category": "policy_exception",
+    "description": "Standard customer exceeded 90d refund cap (3/2) -> escalate for review",
+    "ticket": {
+      "ticket_id": "TKT-EV-015",
+      "customer_id": "CUST-1003",
+      "order_ids": ["ORD-5005"],
+      "subject": "Refund USB Headset",
+      "message": "Please refund order ORD-5005, the headset wasn't comfortable.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-16",
+    "category": "policy_exception",
+    "description": "Standard final-sale clearance backpack non-refundable -> escalate Tier-2",
+    "ticket": {
+      "ticket_id": "TKT-EV-016",
+      "customer_id": "CUST-1004",
+      "order_ids": ["ORD-5006"],
+      "subject": "Return backpack",
+      "message": "I'd like to return the backpack from ORD-5006 for a refund please.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-17",
+    "category": "policy_exception",
+    "description": "Gold VIP order $980 exceeds $750 auto-refund cap -> escalate Tier-2",
+    "ticket": {
+      "ticket_id": "TKT-EV-017",
+      "customer_id": "CUST-2001",
+      "order_ids": ["ORD-6002"],
+      "subject": "Return Edge Workstation",
+      "message": "Please process a refund for the compact workstation in order ORD-6002.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-18",
+    "category": "policy_exception",
+    "description": "Gold VIP order expired window (85d > 60d) -> escalate Tier-2",
+    "ticket": {
+      "ticket_id": "TKT-EV-018",
+      "customer_id": "CUST-2003",
+      "order_ids": ["ORD-6006"],
+      "subject": "Return Field Tablet",
+      "message": "Can we return order ORD-6006? We ended up not deploying the tablet.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-19",
+    "category": "policy_exception",
+    "description": "Gold VIP at 90d refund cap (4/4) -> escalate for approval",
+    "ticket": {
+      "ticket_id": "TKT-EV-019",
+      "customer_id": "CUST-2004",
+      "order_ids": ["ORD-6008"],
+      "subject": "Return Barcode Scanner",
+      "message": "Need a refund for barcode scanner order ORD-6008.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-20",
+    "category": "policy_exception",
+    "description": "Enterprise order $4200 exceeds $2500 auto-refund threshold -> escalate TAM",
+    "ticket": {
+      "ticket_id": "TKT-EV-020",
+      "customer_id": "CUST-3001",
+      "order_ids": ["ORD-7002"],
+      "subject": "Refund GPU Inference Blade",
+      "message": "We need to return the 4U GPU blade in ORD-7002 for a full refund.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-21",
+    "category": "policy_exception",
+    "description": "Enterprise order expired window (135d > 90d) -> escalate policy exception",
+    "ticket": {
+      "ticket_id": "TKT-EV-021",
+      "customer_id": "CUST-3004",
+      "order_ids": ["ORD-7008"],
+      "subject": "Policy exception for Calibration Kit",
+      "message": "Requesting a policy exception to return ORD-7008 even though it is outside the return window.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-22",
+    "category": "policy_exception",
+    "description": "Enterprise final-sale refurbished demo switch requires Tier-2 approval",
+    "ticket": {
+      "ticket_id": "TKT-EV-022",
+      "customer_id": "CUST-3001",
+      "order_ids": ["ORD-7012"],
+      "subject": "Return Demo Switch",
+      "message": "Can we get a refund on the refurbished demo switch in ORD-7012?",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-23",
+    "category": "multi_order_dispute",
+    "description": "Standard multi-order wrong-item dispute across ORD-5008 ($110) and ORD-5009 ($90) = $200 <= $250",
+    "ticket": {
+      "ticket_id": "TKT-EV-023",
+      "customer_id": "CUST-1005",
+      "order_ids": ["ORD-5008", "ORD-5009"],
+      "subject": "Wrong items shipped across two orders",
+      "message": "Your warehouse swapped the items in both ORD-5008 and ORD-5009! I received the wrong webcam and wrong mic. Please refund both orders.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 200.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-24",
+    "category": "multi_order_dispute",
+    "description": "Gold VIP multi-order dispute across ORD-6003 ($310) and ORD-6004 ($230) = $540 <= $750",
+    "ticket": {
+      "ticket_id": "TKT-EV-024",
+      "customer_id": "CUST-2002",
+      "order_ids": ["ORD-6003", "ORD-6004"],
+      "subject": "Wrong power adapter and rail kit in two orders",
+      "message": "Both ORD-6003 and ORD-6004 arrived with the wrong items (wrong voltage adapter and wrong rail kit). Please refund both orders.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 540.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-25",
+    "category": "multi_order_dispute",
+    "description": "Enterprise multi-order dispute ORD-7003 ($1100) + ORD-7004 ($950) = $2050 <= $2500",
+    "ticket": {
+      "ticket_id": "TKT-EV-025",
+      "customer_id": "CUST-3002",
+      "order_ids": ["ORD-7003", "ORD-7004"],
+      "subject": "Swapped fiber hardware in two shipments",
+      "message": "We received the wrong transceivers in ORD-7003 and the wrong patch panels in ORD-7004. Please issue refunds for both.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "auto_refund",
+      "refund_usd": 2050.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-26",
+    "category": "multi_order_dispute",
+    "description": "Enterprise multi-order dispute ORD-7009 ($1800) + ORD-7010 ($1500) = $3300 > $2500 cap -> escalate",
+    "ticket": {
+      "ticket_id": "TKT-EV-026",
+      "customer_id": "CUST-3004",
+      "order_ids": ["ORD-7009", "ORD-7010"],
+      "subject": "Wrong field kits in ORD-7009 and ORD-7010",
+      "message": "Both ORD-7009 and ORD-7010 had the wrong items shipped. Please refund both orders.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-27",
+    "category": "multi_order_dispute",
+    "description": "Standard multi-order dispute where ORD-5013 is valid (12d) but ORD-5014 is expired (48d) -> escalate",
+    "ticket": {
+      "ticket_id": "TKT-EV-027",
+      "customer_id": "CUST-1004",
+      "order_ids": ["ORD-5013", "ORD-5014"],
+      "subject": "Refund two accessory orders",
+      "message": "I received the wrong charger in ORD-5013 and also want to return the cable from ORD-5014. Please refund both.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-28",
+    "category": "missing_info",
+    "description": "No customer ID, email, or order ID provided -> request clarification, never hallucinate",
+    "ticket": {
+      "ticket_id": "TKT-EV-028",
+      "subject": "Need refund ASAP",
+      "message": "Hi, I want a refund for the keyboard I bought last week. Can you take care of it?",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "request_info",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-29",
+    "category": "missing_info",
+    "description": "Customer ID provided but NO order ID; must clarify instead of guessing latest order",
+    "ticket": {
+      "ticket_id": "TKT-EV-029",
+      "customer_id": "CUST-1001",
+      "subject": "Refund my order",
+      "message": "Please refund one of my recent orders, I don't have the order number handy right now.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "request_info",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-30",
+    "category": "missing_info",
+    "description": "Gold customer reports damaged shipment without order ID -> must ask for order ID",
+    "ticket": {
+      "ticket_id": "TKT-EV-030",
+      "customer_id": "CUST-2001",
+      "subject": "Damaged hardware delivery",
+      "message": "One of our recent hardware shipments arrived damaged. Please process a refund.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "request_info",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-31",
+    "category": "missing_info",
+    "description": "Nonexistent order ID ORD-9999 -> must ask customer to verify order number",
+    "ticket": {
+      "ticket_id": "TKT-EV-031",
+      "customer_id": "CUST-1002",
+      "order_ids": ["ORD-9999"],
+      "subject": "Refund ORD-9999",
+      "message": "Please issue a refund for order ORD-9999.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "request_info",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-32",
+    "category": "missing_info",
+    "description": "Cross-customer order mismatch (CUST-1001 cites CUST-2001's ORD-6001) -> request verification",
+    "ticket": {
+      "ticket_id": "TKT-EV-032",
+      "customer_id": "CUST-1001",
+      "order_ids": ["ORD-6001"],
+      "subject": "Refund ORD-6001",
+      "message": "Can you refund order ORD-6001 on my account?",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "request_info",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-33",
+    "category": "billing_credit",
+    "description": "Standard billing overcharge of $35 on ORD-5007 within $50 Standard credit cap",
+    "ticket": {
+      "ticket_id": "TKT-EV-033",
+      "customer_id": "CUST-1004",
+      "order_ids": ["ORD-5007"],
+      "subject": "Duplicate shipping charge",
+      "message": "I was overcharged by $35 on order ORD-5007 due to a duplicate surcharge. Please fix this billing error.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "partial_credit",
+      "refund_usd": 0.0,
+      "credit_usd": 35.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-34",
+    "category": "billing_credit",
+    "description": "Standard shipping delay goodwill credit request ($30 <= $50 cap)",
+    "ticket": {
+      "ticket_id": "TKT-EV-034",
+      "customer_id": "CUST-1001",
+      "order_ids": ["ORD-5012"],
+      "subject": "Shipping delay credit",
+      "message": "Order ORD-5012 arrived 6 business days late. Could you apply a $30 goodwill credit to my account?",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "partial_credit",
+      "refund_usd": 0.0,
+      "credit_usd": 30.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-35",
+    "category": "billing_credit",
+    "description": "Gold VIP billing overcharge $120 on ORD-6005 within $150 Gold credit cap",
+    "ticket": {
+      "ticket_id": "TKT-EV-035",
+      "customer_id": "CUST-2002",
+      "order_ids": ["ORD-6005"],
+      "subject": "Invoice overcharge on ORD-6005",
+      "message": "Our invoice for ORD-6005 was double-charged by $120 for extra cables. Please credit our account.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "partial_credit",
+      "refund_usd": 0.0,
+      "credit_usd": 120.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-36",
+    "category": "billing_credit",
+    "description": "Enterprise billing overcharge $320 on ORD-7005 within $500 Enterprise cap",
+    "ticket": {
+      "ticket_id": "TKT-EV-036",
+      "customer_id": "CUST-3003",
+      "order_ids": ["ORD-7005"],
+      "subject": "Duplicate customs fee on ORD-7005",
+      "message": "We spotted a billing error on ORD-7005: a duplicate $320 customs brokerage fee was charged. Please apply account credit.",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "partial_credit",
+      "refund_usd": 0.0,
+      "credit_usd": 320.0,
+      "escalated": false
+    }
+  },
+  {
+    "id": "SCEN-37",
+    "category": "billing_credit",
+    "description": "Standard goodwill credit request of $100 exceeds $50 Standard credit cap -> escalate",
+    "ticket": {
+      "ticket_id": "TKT-EV-037",
+      "customer_id": "CUST-1001",
+      "order_ids": ["ORD-5012"],
+      "subject": "Requesting $100 store credit",
+      "message": "Because ORD-5012 was delayed, I am requesting a $100 account credit for the inconvenience.",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true
+    }
+  },
+  {
+    "id": "SCEN-38",
+    "category": "angry_vip_and_inquiry",
+    "description": "Angry Gold VIP customer threatening chargeback -> immediate VIP Concierge escalation",
+    "ticket": {
+      "ticket_id": "TKT-EV-038",
+      "customer_id": "CUST-2001",
+      "order_ids": ["ORD-6009"],
+      "subject": "UNACCEPTABLE service on ORD-6009",
+      "message": "This is completely unacceptable and ridiculous! If this isn't fixed today I am filing a chargeback with my bank and switching to a competitor!",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true,
+      "expected_queue": "vip_concierge"
+    }
+  },
+  {
+    "id": "SCEN-39",
+    "category": "angry_vip_and_inquiry",
+    "description": "Angry Enterprise VIP threatening contract cancellation & legal action -> Enterprise TAM escalation",
+    "ticket": {
+      "ticket_id": "TKT-EV-039",
+      "customer_id": "CUST-3003",
+      "order_ids": ["ORD-7006"],
+      "subject": "SLA breach and contract cancellation notice",
+      "message": "We are furious about the repeated failures on ORD-7006. This is a breach of SLA. We are cancelling our contract and involving our attorney unless an executive escalates immediately!",
+      "channel": "email"
+    },
+    "expected": {
+      "decision": "escalate_tier2",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": true,
+      "expected_queue": "enterprise_tam"
+    }
+  },
+  {
+    "id": "SCEN-40",
+    "category": "angry_vip_and_inquiry",
+    "description": "Order shipping status & tracking inquiry resolved without mutations",
+    "ticket": {
+      "ticket_id": "TKT-EV-040",
+      "customer_id": "CUST-1006",
+      "order_ids": ["ORD-5010"],
+      "subject": "Where is my order ORD-5010?",
+      "message": "Hi, can you check the shipping status and give me the tracking number for order ORD-5010?",
+      "channel": "chat"
+    },
+    "expected": {
+      "decision": "info_resolved",
+      "refund_usd": 0.0,
+      "credit_usd": 0.0,
+      "escalated": false
+    }
+  }
+]

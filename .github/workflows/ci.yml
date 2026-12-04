@@ -1,0 +1,62 @@
+name: CI - Tests, 40-Case Eval Regression Gate & Frontend Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-and-eval-gate:
+    name: Backend Lint, Pytest & 40-Case Eval Gate (15% Chaos)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          version: "latest"
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Sync dependencies
+        run: uv sync --extra dev
+
+      - name: Lint with ruff
+        run: uv run ruff check src eval tests
+
+      - name: Run full pytest suite
+        run: uv run pytest -v
+
+      - name: Enforce 40-case regression CI gate (15% injected API timeouts)
+        run: uv run python -m eval.run_benchmark --timeout-rate 0.15 --seed 42 --enforce-gates
+
+      - name: Upload eval report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-40-cases
+          path: reports/eval_report.json
+
+  frontend-build:
+    name: Frontend TypeScript & Vite Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build React + TypeScript bundle
+        run: npm run build

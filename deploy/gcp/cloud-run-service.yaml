@@ -1,0 +1,67 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: crm-multiagent-triage-api
+  labels:
+    cloud.googleapis.com/location: us-central1
+    app: crm-multiagent-triage
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "20"
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/cloudsql-instances: PROJECT_ID:us-central1:crm-triage-pg16
+    spec:
+      serviceAccountName: crm-multiagent-sa@PROJECT_ID.iam.gserviceaccount.com
+      containerConcurrency: 80
+      timeoutSeconds: 60
+      containers:
+        - image: us-central1-docker.pkg.dev/PROJECT_ID/crm-triage/api:latest
+          ports:
+            - containerPort: 8000
+          resources:
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          env:
+            - name: ENVIRONMENT
+              value: production
+            - name: USE_SYSTEM_CLOCK
+              value: "true"
+            - name: LLM_PROVIDER
+              value: vertex
+            - name: VERTEX_PROJECT_ID
+              value: PROJECT_ID
+            - name: VERTEX_LOCATION
+              value: us-central1
+            - name: VERTEX_MODEL
+              value: gemini-2.0-flash
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: crm-triage-database-url
+                  key: latest
+            - name: LANGFUSE_PUBLIC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: crm-triage-langfuse-public
+                  key: latest
+            - name: LANGFUSE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: crm-triage-langfuse-secret
+                  key: latest
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 30

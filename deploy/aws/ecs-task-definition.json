@@ -1,0 +1,62 @@
+{
+  "family": "crm-multiagent-triage-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/crm-multiagent-ecs-execution-role",
+  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/crm-multiagent-ecs-task-role",
+  "containerDefinitions": [
+    {
+      "name": "crm-api",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/crm-multiagent-triage:latest",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        { "name": "ENVIRONMENT", "value": "production" },
+        { "name": "USE_SYSTEM_CLOCK", "value": "true" },
+        { "name": "LLM_PROVIDER", "value": "bedrock" },
+        { "name": "AWS_REGION", "value": "us-east-1" },
+        { "name": "AWS_BEDROCK_MODEL_ID", "value": "anthropic.claude-3-5-haiku-20241022-v1:0" },
+        { "name": "OTEL_SERVICE_NAME", "value": "crm-multiagent-triage" }
+      ],
+      "secrets": [
+        {
+          "name": "DATABASE_URL",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:crm-triage/database-url"
+        },
+        {
+          "name": "LANGFUSE_PUBLIC_KEY",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:crm-triage/langfuse-public"
+        },
+        {
+          "name": "LANGFUSE_SECRET_KEY",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:crm-triage/langfuse-secret"
+        }
+      ],
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\" || exit 1"
+        ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 15
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/crm-multiagent-triage",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}
