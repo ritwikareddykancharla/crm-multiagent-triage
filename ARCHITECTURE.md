@@ -1,5 +1,9 @@
 # Architecture — Multi-Agent CRM & Contact-Center Resolution Pipeline
 
+**[Live Interactive Demo](https://ritwikareddykancharla.github.io/crm-multiagent-triage/)** · **[Editable Excalidraw](docs/architecture.excalidraw)**
+
+![Architecture Diagram](docs/architecture.svg)
+
 ## 1. Design Goals & Architectural Principles
 
 Enterprise contact-center automation fails in production for three predictable reasons:

@@ -322,6 +322,40 @@ th {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+.link-pill {
+  color: var(--accent);
+  text-decoration: none;
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.link-pill:hover {
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.demo-banner {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #e2e8f0;
+}
+
+.demo-banner code {
+  background: rgba(15, 23, 42, 0.7);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+}
+
+.arch-frame {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 10px;
+  border: 1px solid var(--border);
+}
+
 @media (max-width: 900px) {
   .grid-2,
   .handoff-grid {

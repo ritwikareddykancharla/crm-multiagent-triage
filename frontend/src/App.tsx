@@ -73,11 +73,12 @@ const PRESETS: PresetScenario[] = [
   },
 ];
 
-type TabKey = "simulator" | "traces" | "benchmarks";
+type TabKey = "simulator" | "traces" | "benchmarks" | "architecture";
 
 export function App() {
   const [tab, setTab] = useState<TabKey>("simulator");
   const [backendHealthy, setBackendHealthy] = useState<boolean | null>(null);
+  const [runMode, setRunMode] = useState<"fastapi" | "client_demo">("client_demo");
   const [providerName, setProviderName] = useState<string>("deterministic");
   const [toolsCount, setToolsCount] = useState<number>(9);
 
@@ -106,15 +107,17 @@ export function App() {
 
   const refreshTelemetry = async () => {
     try {
-      const [h, cost, tr, bench] = await Promise.all([
-        api.health(),
+      const h = await api.health();
+      setBackendHealthy(h.status === "ok");
+      setRunMode(h.mode ?? "fastapi");
+      setProviderName(h.llm_provider);
+      setToolsCount(h.mcp_tools_registered);
+
+      const [cost, tr, bench] = await Promise.all([
         api.costSummary(),
         api.traces(25),
         api.latestBenchmark(),
       ]);
-      setBackendHealthy(h.status === "ok");
-      setProviderName(h.llm_provider);
-      setToolsCount(h.mcp_tools_registered);
       setCostSummary(cost);
       setTraces(tr.traces);
       if (tr.traces.length > 0 && !selectedTraceId) {
@@ -180,17 +183,39 @@ export function App() {
         </div>
         <div className="status-pills">
           <span className={`pill ${backendHealthy ? "ok" : "warn"}`}>
-            API: {backendHealthy === null ? "Checking..." : backendHealthy ? "Online" : "Offline"}
+            {backendHealthy === null
+              ? "Checking..."
+              : runMode === "client_demo"
+              ? "Mode: Live Browser Demo"
+              : "API: FastAPI Online"}
           </span>
           <span className="pill">LLM: {providerName}</span>
           <span className="pill">MCP Tools: {toolsCount}</span>
           {benchmark && (
             <span className={`pill ${benchmark.ci_passed ? "ok" : "danger"}`}>
-              40-Case CI Gate: {benchmark.ci_passed ? "PASS" : "FAIL"}
+              40-Case CI Gate: {benchmark.ci_passed ? "7/7 PASS" : "FAIL"}
             </span>
           )}
+          <a
+            className="pill link-pill"
+            href="https://github.com/ritwikareddykancharla/crm-multiagent-triage"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub Repo ↗
+          </a>
         </div>
       </header>
+
+      {runMode === "client_demo" && (
+        <div className="demo-banner">
+          <strong>Client-Side Live Demo Mode active</strong> — Preloaded with the real 40-case
+          benchmark data (<code>reports/eval_report.json</code>) and an interactive 3-agent +
+          idempotent MCP + chaos timeout simulator. Try toggling between{" "}
+          <strong>Scoped 3-Agent</strong> and <strong>Monolithic Baseline</strong> with the chaos
+          slider cranked to 35%!
+        </div>
+      )}
 
       <nav className="tabs">
         <button
@@ -210,6 +235,12 @@ export function App() {
           onClick={() => setTab("benchmarks")}
         >
           3. Cost, Latency &amp; 40-Case Eval Benchmarks
+        </button>
+        <button
+          className={`tab-btn ${tab === "architecture" ? "active" : ""}`}
+          onClick={() => setTab("architecture")}
+        >
+          4. Architecture Diagram
         </button>
       </nav>
 
@@ -677,7 +708,75 @@ export function App() {
               </table>
             </section>
           )}
+
+          {benchmark && (
+            <section className="card" style={{ marginTop: 18 }}>
+              <h2>Category Breakdown Across All 40 Contact-Center Scenarios</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Scenario Category</th>
+                    <th>Cases</th>
+                    <th>Monolithic Baseline</th>
+                    <th>Scoped 3-Agent + Idempotent MCP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(benchmark.scoped_multi_agent.category_breakdown).map(
+                    ([cat, sc]) => {
+                      const mono = benchmark.monolithic_baseline.category_breakdown[cat];
+                      return (
+                        <tr key={cat}>
+                          <td className="mono">{cat}</td>
+                          <td>{sc.total}</td>
+                          <td style={{ color: mono && mono.pass_rate_pct < 60 ? "var(--red)" : "var(--amber)" }}>
+                            {mono ? `${mono.passed}/${mono.total} (${mono.pass_rate_pct.toFixed(1)}%)` : "-"}
+                          </td>
+                          <td style={{ color: "var(--green)", fontWeight: 700 }}>
+                            {sc.passed}/{sc.total} ({sc.pass_rate_pct.toFixed(1)}%)
+                          </td>
+                        </tr>
+                      );
+                    }
+                  )}
+                </tbody>
+              </table>
+            </section>
+          )}
         </div>
+      )}
+
+      {tab === "architecture" && (
+        <section className="card">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 14 }}>
+            <h2 style={{ margin: 0 }}>Scoped Multi-Agent &amp; Idempotent MCP Architecture</h2>
+            <div className="status-pills">
+              <a
+                className="pill link-pill"
+                href="https://github.com/ritwikareddykancharla/crm-multiagent-triage/blob/main/docs/architecture.excalidraw"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Editable Excalidraw ↗
+              </a>
+              <a
+                className="pill link-pill"
+                href="https://github.com/ritwikareddykancharla/crm-multiagent-triage/blob/main/ARCHITECTURE.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                ARCHITECTURE.md ↗
+              </a>
+            </div>
+          </div>
+          <div className="arch-frame">
+            <img
+              src="./architecture.svg"
+              alt="crm-multiagent-triage Scoped Multi-Agent and Idempotent MCP Architecture Diagram"
+              style={{ width: "100%", height: "auto", display: "block", borderRadius: 12 }}
+            />
+          </div>
+        </section>
       )}
     </div>
   );

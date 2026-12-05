@@ -1,8 +1,14 @@
 # Multi-Agent CRM & Contact-Center Resolution Pipeline
 
+**[Live Interactive Demo](https://ritwikareddykancharla.github.io/crm-multiagent-triage/)** · **[Architecture Details](ARCHITECTURE.md)** · **[Editable Excalidraw](docs/architecture.excalidraw)**
+
 A production-shaped **scoped multi-agent CRM & contact-center resolution pipeline** built on **SQLAlchemy 2.0 (PostgreSQL 16 / SQLite)**, **Model Context Protocol (MCP) JSON-RPC 2.0 tools with database-enforced idempotency**, **chaos timeout fault injection**, **LangFuse/OpenTelemetry-compatible cost & latency tracing**, **FastAPI**, and a **Vite + React + TypeScript Ops Dashboard**.
 
 Runs **100% offline out-of-the-box** using a deterministic reasoning engine with realistic token/cost accounting, and automatically activates **Anthropic**, **OpenAI**, **AWS Bedrock**, or **Google Vertex AI** when credentials are configured.
+
+![Architecture Diagram](docs/architecture.svg)
+
+> Try the **[Live Interactive Ops Console & Chaos Simulator](https://ritwikareddykancharla.github.io/crm-multiagent-triage/)** right in your browser (Client-Side Live Demo Mode preloaded with real 40-case benchmark data & 15% chaos timeout recovery) — or edit [`docs/architecture.excalidraw`](docs/architecture.excalidraw) directly in [excalidraw.com](https://excalidraw.com).
 
 ---
 
